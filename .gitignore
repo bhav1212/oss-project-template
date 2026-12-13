@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+.work/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+*.sqlite*
+*.pem
+*.key

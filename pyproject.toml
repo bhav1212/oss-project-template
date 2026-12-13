@@ -1,0 +1,18 @@
+[project]
+name="oss-project-template"
+version="0.1.0"
+description="A small working Python project to start an open-source portfolio release."
+requires-python=">=3.12,<3.14"
+license="MIT"
+dependencies=[]
+[project.scripts]
+oss-example="starter:main"
+[build-system]
+requires=["hatchling"]
+build-backend="hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages=["src/starter"]
+[dependency-groups]
+dev=["pytest>=8,<10","ruff>=0.11,<1"]
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I"]

@@ -1,0 +1,15 @@
+name: Seed three starter issues
+on: workflow_dispatch
+permissions:
+  issues: write
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create missing issues in this repository only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/seed_issues.py
