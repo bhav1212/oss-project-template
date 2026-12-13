@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import time
 
 repo = os.environ["GH_REPO"]
 
@@ -12,16 +13,13 @@ def gh(*args):
 
 
 existing = set(
-    json.loads(
-        gh(
-            "api",
-            "--paginate",
-            "--slurp",
-            f"repos/{repo}/issues?state=all&per_page=100",
-            "--jq",
-            '[.[][] | select(has("pull_request") | not) | .title]',
-        )
-    )
+    gh(
+        "api",
+        "--paginate",
+        f"repos/{repo}/issues?state=all&per_page=100",
+        "--jq",
+        '.[] | select(has("pull_request") | not) | .title',
+    ).splitlines()
 )
 labels = json.loads(gh("label", "list", "-R", repo, "--limit", "100", "--json", "name"))
 if not any(label["name"] == "good first issue" for label in labels):
@@ -65,3 +63,4 @@ for title, body in [
                 body,
             ).strip()
         )
+        time.sleep(1.1)
