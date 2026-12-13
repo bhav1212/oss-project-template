@@ -29,6 +29,20 @@ Install [uv](https://docs.astral.sh/uv/) first. The example prints four words an
 
 The CLI accepts `--wpm` or the `WORDS_PER_MINUTE` environment variable. `.env.example` documents the setting; copying the file does not automatically load it. Never commit actual `.env` files, API keys, personal documents or employer data.
 
+### Reading-speed limit
+
+The reading speed must be an integer of at least 1 word per minute. A zero
+or negative `--wpm` value produces no estimate and exits with status 2:
+
+```sh
+uv run --locked oss-example "A local-first reading tool." --wpm 0
+```
+
+The error ends with `WORDS_PER_MINUTE must be a positive integer.` The same
+limit applies to `WORDS_PER_MINUTE`; `--wpm` overrides that environment setting.
+Non-integer speeds are rejected by argument parsing. Use `--wpm 1` or a higher
+integer to obtain an estimate. Text without any words is also rejected.
+
 ## Architecture
 
 ```mermaid
