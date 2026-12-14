@@ -25,6 +25,16 @@ uv run --locked pytest -q
 
 Install [uv](https://docs.astral.sh/uv/) first. The example prints four words and a two-minute estimate at the deliberately slow example rate.
 
+Try a second input at a different reading speed:
+
+```sh
+uv run --locked oss-example "Pack two spare cards before the trip." --wpm 4
+```
+
+```text
+7 words / approximately 2 min at 4 words per minute
+```
+
 ## Configuration
 
 The CLI accepts `--wpm` or the `WORDS_PER_MINUTE` environment variable. `.env.example` documents the setting; copying the file does not automatically load it. Never commit actual `.env` files, API keys, personal documents or employer data.
