@@ -25,6 +25,20 @@ uv run --locked pytest -q
 
 Install [uv](https://docs.astral.sh/uv/) first. The example prints four words and a two-minute estimate at the deliberately slow example rate.
 
+### If the shell cannot find `oss-example`
+
+A fresh clone contains the source, but the command is installed in the
+project environment. Even after setup, a separate terminal may report
+`command not found` or “the term 'oss-example' is not recognized”.
+
+From the folder containing `uv.lock`, run the full `uv run --locked oss-example`
+command from the quickstart. It uses the project's environment without a
+global install or a PATH change.
+
+Expected output is `4 words / approximately 2 min at 3 words per minute`.
+If the shell cannot find `uv` itself, install [uv](https://docs.astral.sh/uv/)
+and reopen the terminal first.
+
 ## Configuration
 
 The CLI accepts `--wpm` or the `WORDS_PER_MINUTE` environment variable. `.env.example` documents the setting; copying the file does not automatically load it. Never commit actual `.env` files, API keys, personal documents or employer data.
